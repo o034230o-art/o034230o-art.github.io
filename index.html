@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>윤휘재 — MC J · 결혼식 사회자 · 강사</title>
+<meta name="description" content="행사·축제·기업행사 MC J(MC제이), 전문 결혼식 사회자, 진로·면접·의사소통 강사 윤휘재의 공식 사이트입니다.">
+<meta property="og:title" content="윤휘재 — MC J · 결혼식 사회자 · 강사">
+<meta property="og:description" content="무대 위의 말, 예식의 타이밍, 강단의 언어. 윤휘재의 세 가지 채널.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://o034230o-art.github.io/">
+<meta property="og:image" content="https://o034230o-art.github.io/mcj/assets/portrait.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F4F0E8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23111C2E'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='26' fill='%23C2A171' text-anchor='middle'%3EY%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+:root{
+  --cream:#F4F0E8;
+  --paper:#FBF8F2;
+  --navy:#111C2E;
+  --ink:#1B1A18;
+  --gold:#B08D57;
+  --bronze:#8B6A3E;
+  --muted:#6E655A;
+  --line:rgba(27,26,24,.14);
+  --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --serif:"Noto Serif KR",Georgia,serif;
+  --display:"Cormorant Garamond",Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--sans);
+  background:var(--cream);
+  color:var(--ink);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  padding:clamp(28px,7vw,72px) clamp(20px,5vw,48px);
+}
+.wrap{width:100%;max-width:920px;margin:0 auto;flex:1;display:flex;flex-direction:column;justify-content:center}
+
+.eyebrow{
+  font-family:var(--display);
+  font-size:12px;
+  letter-spacing:.42em;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:18px;
+}
+h1{
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:clamp(34px,7vw,56px);
+  letter-spacing:-.01em;
+  line-height:1.2;
+  color:var(--navy);
+}
+h1 .sub{
+  display:block;
+  font-size:clamp(13px,2.4vw,15px);
+  letter-spacing:.18em;
+  color:var(--muted);
+  margin-top:16px;
+  font-family:var(--sans);
+  font-weight:300;
+}
+.rule{
+  height:1px;
+  background:linear-gradient(90deg,var(--gold),rgba(176,141,87,0));
+  margin:clamp(26px,5vw,40px) 0 clamp(26px,5vw,38px);
+}
+
+.grid{display:grid;gap:14px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(3,1fr);gap:18px}}
+
+a.card{
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:22px;
+  padding:clamp(22px,4vw,30px);
+  background:var(--paper);
+  border:1px solid var(--line);
+  text-decoration:none;
+  color:inherit;
+  position:relative;
+  transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease;
+  min-height:180px;
+}
+a.card::after{
+  content:"";
+  position:absolute;
+  left:0;top:0;bottom:0;
+  width:3px;
+  background:var(--accent);
+  opacity:.85;
+}
+a.card:hover,a.card:focus-visible{
+  transform:translateY(-3px);
+  box-shadow:0 18px 40px -22px rgba(17,28,46,.45);
+  border-color:var(--accent);
+  outline:none;
+}
+.num{
+  font-family:var(--display);
+  font-size:12px;
+  letter-spacing:.28em;
+  color:var(--accent);
+}
+.card h2{
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:clamp(20px,3.4vw,24px);
+  line-height:1.35;
+  color:var(--navy);
+  margin-bottom:8px;
+}
+.card p{
+  font-size:13.5px;
+  color:var(--muted);
+  line-height:1.7;
+}
+.arrow{
+  font-family:var(--display);
+  font-size:15px;
+  letter-spacing:.12em;
+  color:var(--accent);
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.arrow span{transition:transform .35s ease}
+a.card:hover .arrow span{transform:translateX(5px)}
+
+.c-mcj{--accent:#C6A15B}
+.c-wedding{--accent:#B08D57}
+.c-lecture{--accent:#8B6A3E}
+
+footer{
+  max-width:920px;
+  margin:clamp(34px,7vw,56px) auto 0;
+  padding-top:20px;
+  border-top:1px solid var(--line);
+  font-size:12px;
+  color:var(--muted);
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 18px;
+  justify-content:space-between;
+  letter-spacing:.02em;
+}
+footer a{color:var(--muted);text-decoration:none;border-bottom:1px solid rgba(110,101,90,.28)}
+footer a:hover{color:var(--navy);border-color:var(--gold)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow">Yoon Hwijae</p>
+  <h1>윤휘재<span class="sub">MC · 결혼식 사회자 · 강사</span></h1>
+  <div class="rule"></div>
+
+  <div class="grid">
+    <a class="card c-mcj" href="./mcj/">
+      <div class="num">01</div>
+      <div>
+        <h2>MC J<br>행사·축제·기업행사 MC</h2>
+        <p>기업 행사부터 대학 축제, 방송 무대까지. 누적 진행·강연 1,000회.</p>
+      </div>
+      <div class="arrow">보기 <span>→</span></div>
+    </a>
+
+    <a class="card c-wedding" href="./wedding/">
+      <div class="num">02</div>
+      <div>
+        <h2>전문 결혼식 사회자</h2>
+        <p>타이밍 입장, 1:1 사전 미팅과 식순 큐시트 케어. 연간 100회 예식.</p>
+      </div>
+      <div class="arrow">보기 <span>→</span></div>
+    </a>
+
+    <a class="card c-lecture" href="./lecture/">
+      <div class="num">03</div>
+      <div>
+        <h2>윤휘재 강사<br>진로·면접·의사소통</h2>
+        <p>대학 11개교·기업·고교 출강 250회+, 학생 만족도 9.48/10.</p>
+      </div>
+      <div class="arrow">보기 <span>→</span></div>
+    </a>
+  </div>
+</div>
+
+<footer>
+  <span>© 2026 윤휘재. All rights reserved.</span>
+  <span><a href="https://blog.naver.com/o034230o" target="_blank" rel="noopener">블로그</a></span>
+</footer>
+</body>
+</html>
