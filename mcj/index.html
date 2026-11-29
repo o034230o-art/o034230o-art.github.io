@@ -353,6 +353,7 @@ ul{margin:0;padding:0;list-style:none}
 .gal-head h3{font-family:var(--serif);font-weight:400;font-size:clamp(17px,1.65vw,22px);letter-spacing:-0.02em;line-height:1.45}
 .gal-head .gal-meta{margin-left:auto;font-size:10px;letter-spacing:.22em;color:var(--muted-2);text-transform:uppercase;white-space:nowrap;padding-top:3px}
 .gal-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(8px,1.1vw,14px)}
+.gal-grid > *{min-width:0}
 .ph{
   position:relative;margin:0;overflow:hidden;background:#0A1322;
   border:1px solid rgba(242,238,229,.06);
@@ -377,6 +378,7 @@ ul{margin:0;padding:0;list-style:none}
 .ph.cine figcaption{padding:38px 22px 18px}
 .ph.cine figcaption b{font-size:clamp(13.5px,1.3vw,17px)}
 .ph-tile{
+  grid-column:span 4;
   display:flex;flex-direction:column;justify-content:space-between;gap:18px;
   padding:clamp(18px,2.4vw,26px);
   background:linear-gradient(155deg,rgba(198,161,91,.14),rgba(198,161,91,.03) 60%,rgba(242,238,229,.02));
@@ -385,6 +387,12 @@ ul{margin:0;padding:0;list-style:none}
 .ph-tile .t-no{font-family:var(--latin);font-size:11px;letter-spacing:.24em;color:var(--gold)}
 .ph-tile b{font-family:var(--serif);font-weight:400;font-size:clamp(16px,1.5vw,20px);line-height:1.5;letter-spacing:-0.02em;color:var(--paper)}
 .ph-tile p{font-size:11.5px;line-height:1.8;color:var(--muted-2);letter-spacing:.01em}
+.ph-tile .t-big{
+  font-family:var(--latin);font-weight:300;font-size:clamp(40px,4.4vw,60px);line-height:1;
+  letter-spacing:-0.02em;color:var(--gold-soft);font-variant-numeric:lining-nums;
+}
+.ph-tile .t-big em{font-style:normal;color:var(--gold)}
+.ph-tile .t-lbl{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-top:10px}
 
 /* ---------- responsive ---------- */
 @media (max-width:1080px){
@@ -444,7 +452,8 @@ ul{margin:0;padding:0;list-style:none}
   .gal-head .gal-meta{margin-left:0;flex-basis:100%}
   .gal-grid{grid-template-columns:repeat(2,1fr);gap:8px}
   .gal-grid .ph{grid-column:span 1!important;aspect-ratio:4/5!important}
-  .gal-grid .ph.cine{grid-column:span 2!important;aspect-ratio:16/10!important}
+  .gal-grid .ph.cine{grid-column:span 2!important;aspect-ratio:16/9!important}
+  .gal-grid .ph.ph-fill{grid-column:span 2!important;aspect-ratio:16/11!important}
   .gal-grid .ph-tile{grid-column:span 2;aspect-ratio:auto;flex-direction:row;align-items:flex-end;gap:14px}
   .gal-grid .ph-tile b{font-size:15px}
   .ph figcaption{padding:22px 11px 10px}
@@ -649,15 +658,16 @@ ul{margin:0;padding:0;list-style:none}
             <img src="./assets/fest-seoul.jpg" alt="서울기독대학교 제89회 환원대축제 무대에서 진행 중인 MC J" loading="lazy" width="900" height="1200">
             <figcaption><b>서울기독대학교 제89회 환원대축제</b><span>MC</span></figcaption>
           </figure>
-          <figure class="ph" style="grid-column:span 4;aspect-ratio:4/5">
+          <figure class="ph ph-fill" style="grid-column:span 4;aspect-ratio:4/5">
             <img src="./assets/fest-dangjin.jpg" alt="당진 충남산학융합원 페스티벌 무대에서 진행 중인 MC J" loading="lazy" width="936" height="1200" style="object-position:50% 24%">
             <figcaption><b>당진 충남산학융합원 페스티벌</b><span>MC</span></figcaption>
           </figure>
           <div class="ph-tile">
-            <span class="t-no">Since 2026</span>
+            <span class="t-no">Campus Festival</span>
             <div>
-              <b>전국 10개교 이상의<br>축제·대동제 무대</b>
-              <p>부산교육대학교 · 국립공주대학교 · 중부대학교 · 신성대학교 · 서울기독대학교 등</p>
+              <p class="t-big">10<em>+</em></p>
+              <p class="t-lbl">개교 이상 · 대학 축제 · 대동제</p>
+              <p style="margin-top:16px">부산교육대학교 · 국립공주대학교 · 중부대학교 · 신성대학교 · 서울기독대학교 등</p>
             </div>
           </div>
         </div>
@@ -670,8 +680,8 @@ ul{margin:0;padding:0;list-style:none}
           <span class="gal-meta">tvN story · KBS</span>
         </div>
         <div class="gal-grid">
-          <figure class="ph cine" style="grid-column:span 12;aspect-ratio:21/9">
-            <img src="./assets/malja-2.jpg" alt="KBS 말자쇼 스튜디오에서 출연진과 함께한 MC J" loading="lazy" width="1200" height="675" style="object-position:50% 40%">
+          <figure class="ph cine" style="grid-column:span 12;aspect-ratio:16/9">
+            <img src="./assets/malja-2.jpg" alt="KBS 말자쇼 스튜디오에서 출연진과 함께한 MC J" loading="lazy" width="1200" height="675">
             <figcaption><b>KBS 《말자쇼》 33회 출연</b><span>Broadcast · 2026</span></figcaption>
           </figure>
           <figure class="ph" style="grid-column:span 4;aspect-ratio:4/5">
@@ -714,7 +724,7 @@ ul{margin:0;padding:0;list-style:none}
           </figure>
           <figure class="ph" style="grid-column:span 3;aspect-ratio:4/5">
             <img src="./assets/backstage-4.jpg" alt="행사장에서 아티스트와 함께 찍은 투샷" loading="lazy" width="900" height="1200" style="object-position:50% 26%">
-            <figcaption><b>Backstage</b><span>아티스트와 함께</span></figcaption>
+            <figcaption><b>Backstage</b><span>함께한 현장</span></figcaption>
           </figure>
         </div>
       </div>
