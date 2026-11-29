@@ -209,6 +209,7 @@ ul{margin:0;padding:0;list-style:none}
 }
 .stage-row:hover .title{color:var(--gold-soft)}
 .stage-row .role{font-size:12.5px;color:var(--muted);letter-spacing:.02em;white-space:nowrap}
+.stage-row .sub{grid-column:3 / -1;margin-top:7px;font-size:11.5px;color:var(--muted-2);letter-spacing:.02em;line-height:1.7}
 .stage-note{margin-top:26px;font-size:12px;color:var(--muted-2);letter-spacing:.02em}
 
 /* ---------- broadcast gallery ---------- */
@@ -341,6 +342,50 @@ ul{margin:0;padding:0;list-style:none}
   html{scroll-behavior:auto}
 }
 
+/* ---------- gallery ---------- */
+.gal-block + .gal-block{margin-top:clamp(46px,6vw,84px)}
+.gal-head{
+  display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 16px;
+  padding-bottom:14px;margin-bottom:clamp(14px,2.2vw,24px);
+  border-bottom:1px solid var(--line-soft);
+}
+.gal-head .gal-no{font-family:var(--latin);font-size:12px;letter-spacing:.16em;color:var(--gold)}
+.gal-head h3{font-family:var(--serif);font-weight:400;font-size:clamp(17px,1.65vw,22px);letter-spacing:-0.02em;line-height:1.45}
+.gal-head .gal-meta{margin-left:auto;font-size:10px;letter-spacing:.22em;color:var(--muted-2);text-transform:uppercase;white-space:nowrap;padding-top:3px}
+.gal-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(8px,1.1vw,14px)}
+.ph{
+  position:relative;margin:0;overflow:hidden;background:#0A1322;
+  border:1px solid rgba(242,238,229,.06);
+}
+.ph img{
+  width:100%;height:100%;object-fit:cover;object-position:50% 32%;
+  filter:saturate(.95) contrast(1.03);
+  transition:transform 1s var(--ease),filter .6s;
+}
+.ph:hover img{transform:scale(1.035);filter:saturate(1) contrast(1.04)}
+.ph figcaption{
+  position:absolute;inset:auto 0 0 0;padding:30px 15px 14px;
+  display:flex;flex-direction:column;gap:3px;
+  background:linear-gradient(to top,rgba(4,8,14,.88) 0%,rgba(4,8,14,.42) 52%,transparent 100%);
+  pointer-events:none;
+}
+.ph figcaption b{
+  font-family:var(--serif);font-weight:400;font-size:13.5px;line-height:1.45;
+  letter-spacing:-0.01em;color:#FBF8F2;
+}
+.ph figcaption span{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft);opacity:.9}
+.ph.cine figcaption{padding:38px 22px 18px}
+.ph.cine figcaption b{font-size:clamp(13.5px,1.3vw,17px)}
+.ph-tile{
+  display:flex;flex-direction:column;justify-content:space-between;gap:18px;
+  padding:clamp(18px,2.4vw,26px);
+  background:linear-gradient(155deg,rgba(198,161,91,.14),rgba(198,161,91,.03) 60%,rgba(242,238,229,.02));
+  border:1px solid var(--line);
+}
+.ph-tile .t-no{font-family:var(--latin);font-size:11px;letter-spacing:.24em;color:var(--gold)}
+.ph-tile b{font-family:var(--serif);font-weight:400;font-size:clamp(16px,1.5vw,20px);line-height:1.5;letter-spacing:-0.02em;color:var(--paper)}
+.ph-tile p{font-size:11.5px;line-height:1.8;color:var(--muted-2);letter-spacing:.01em}
+
 /* ---------- responsive ---------- */
 @media (max-width:1080px){
   .hero-inner{grid-template-columns:1.15fr .85fr;gap:36px}
@@ -389,12 +434,22 @@ ul{margin:0;padding:0;list-style:none}
   .stage-row .cat{display:none}
   .stage-row .title{grid-area:title;font-size:16.5px;line-height:1.55}
   .stage-row .role{grid-area:role;font-size:12px;color:var(--muted-2);white-space:normal}
+  .stage-row .sub{grid-column:2;margin-top:4px}
   .stage-row:hover{padding-left:6px}
   .gallery{grid-template-columns:1fr;gap:22px}
   .gallery .g1 img{aspect-ratio:3/2}
   .gallery .g2 img{aspect-ratio:4/3.4}
   .gallery figcaption{font-size:9px;letter-spacing:.14em}
   .gallery figcaption b{font-size:11px}
+  .gal-head .gal-meta{margin-left:0;flex-basis:100%}
+  .gal-grid{grid-template-columns:repeat(2,1fr);gap:8px}
+  .gal-grid .ph{grid-column:span 1!important;aspect-ratio:4/5!important}
+  .gal-grid .ph.cine{grid-column:span 2!important;aspect-ratio:16/10!important}
+  .gal-grid .ph-tile{grid-column:span 2;aspect-ratio:auto;flex-direction:row;align-items:flex-end;gap:14px}
+  .gal-grid .ph-tile b{font-size:15px}
+  .ph figcaption{padding:22px 11px 10px}
+  .ph figcaption b{font-size:11.5px}
+  .ph figcaption span{font-size:8px;letter-spacing:.14em}
   .disciplines{grid-template-columns:1fr}
   .disc{border-right:0;padding:26px 0}
   .disc .idx{padding-top:4px}
@@ -440,6 +495,7 @@ ul{margin:0;padding:0;list-style:none}
     </a>
     <nav class="nav" aria-label="주요 섹션">
       <a href="#stages">주요 무대</a>
+      <a href="#gallery">현장 기록</a>
       <a href="#fields">진행 분야</a>
       <a href="#process">진행 방식</a>
       <a href="#profile">프로필</a>
@@ -452,6 +508,7 @@ ul{margin:0;padding:0;list-style:none}
 </header>
 <div class="mobile-menu" id="mobileMenu">
   <a href="#stages">주요 무대</a>
+  <a href="#gallery">현장 기록</a>
   <a href="#fields">진행 분야</a>
   <a href="#process">진행 방식</a>
   <a href="#profile">프로필</a>
@@ -529,23 +586,24 @@ ul{margin:0;padding:0;list-style:none}
         </div>
         <div class="stage-row">
           <span class="no">03</span><span class="cat">Awards</span>
-          <span class="title">제3회 청룡시리즈어워즈</span>
-          <span class="role">축하무대 · with 타이거JK</span>
-        </div>
-        <div class="stage-row">
-          <span class="no">04</span><span class="cat">Awards</span>
           <span class="title">제5회 청룡시리즈어워즈</span>
           <span class="role">메인 무대 크루</span>
         </div>
         <div class="stage-row">
+          <span class="no">04</span><span class="cat">Festival</span>
+          <span class="title">전국 대학 축제 · 대동제</span>
+          <span class="role">10개교 이상 진행</span>
+          <span class="sub">부산교육대학교 · 국립공주대학교 · 중부대학교 · 신성대학교 · 서울기독대학교 등</span>
+        </div>
+        <div class="stage-row">
           <span class="no">05</span><span class="cat">Festival</span>
-          <span class="title">호산대학교 축제</span>
-          <span class="role">단독 MC</span>
+          <span class="title">홍대 페스티벌</span>
+          <span class="role">메인 공연 진행</span>
         </div>
         <div class="stage-row">
           <span class="no">06</span><span class="cat">Festival</span>
-          <span class="title">홍대 페스티벌</span>
-          <span class="role">메인 공연 진행</span>
+          <span class="title">당진 충남산학융합원 페스티벌</span>
+          <span class="role">MC</span>
         </div>
         <div class="stage-row">
           <span class="no">07</span><span class="cat">Commerce</span>
@@ -553,17 +611,113 @@ ul{margin:0;padding:0;list-style:none}
           <span class="role">전속 쇼호스트</span>
         </div>
       </div>
-      <div class="gallery reveal">
-        <figure class="g1">
-          <img src="./assets/broadcast.jpg" alt="tvN story 이호선 상담소 세트에서 촬영 중인 MC J" loading="lazy" width="859" height="448">
-          <figcaption><b>tvN story 《이호선 상담소》</b><span>Pre-MC</span></figcaption>
-        </figure>
-        <figure class="g2">
-          <img src="./assets/stage.jpg" alt="무대에서 마이크를 잡고 진행 중인 MC J" loading="lazy" width="640" height="875">
-          <figcaption><b>Main Stage</b><span>MC</span></figcaption>
-        </figure>
-      </div>
       <p class="stage-note reveal">위 이력은 실제 진행·출연한 무대 중 대표 사례입니다.</p>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="section" id="gallery">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>On Stage,<br>In Frame</h2>
+        <p class="lead">
+          무대 위의 표정부터 백스테이지의 순간까지, 실제로 진행한 현장의 기록입니다.
+          함께 찍힌 출연자와 하객의 이름은 적지 않았습니다.
+        </p>
+      </div>
+
+      <div class="gal-block reveal">
+        <div class="gal-head">
+          <span class="gal-no">01</span>
+          <h3>전국 대학 축제 · 대동제</h3>
+          <span class="gal-meta">10+ Universities</span>
+        </div>
+        <div class="gal-grid">
+          <figure class="ph" style="grid-column:span 4;aspect-ratio:4/5">
+            <img src="./assets/fest-gongju.jpg" alt="2026 국립공주대학교 대동제 무대에서 진행 중인 MC J" loading="lazy" width="900" height="1200">
+            <figcaption><b>2026 국립공주대학교 대동제</b><span>MC</span></figcaption>
+          </figure>
+          <figure class="ph" style="grid-column:span 4;aspect-ratio:4/5">
+            <img src="./assets/fest-busan.jpg" alt="2026 부산교육대학교 대동제 CURTAIN CALL 무대를 진행하는 MC J" loading="lazy" width="900" height="1200" style="object-position:50% 28%">
+            <figcaption><b>2026 부산교육대학교 대동제 · CURTAIN CALL</b><span>MC</span></figcaption>
+          </figure>
+          <figure class="ph" style="grid-column:span 4;aspect-ratio:4/5">
+            <img src="./assets/fest-shinsung.jpg" alt="신성대학교 대동제 청운 무대에서 진행 중인 MC J" loading="lazy" width="900" height="1200">
+            <figcaption><b>신성대학교 대동제 《청운》</b><span>MC</span></figcaption>
+          </figure>
+          <figure class="ph" style="grid-column:span 4;aspect-ratio:4/5">
+            <img src="./assets/fest-seoul.jpg" alt="서울기독대학교 제89회 환원대축제 무대에서 진행 중인 MC J" loading="lazy" width="900" height="1200">
+            <figcaption><b>서울기독대학교 제89회 환원대축제</b><span>MC</span></figcaption>
+          </figure>
+          <figure class="ph" style="grid-column:span 4;aspect-ratio:4/5">
+            <img src="./assets/fest-dangjin.jpg" alt="당진 충남산학융합원 페스티벌 무대에서 진행 중인 MC J" loading="lazy" width="936" height="1200" style="object-position:50% 24%">
+            <figcaption><b>당진 충남산학융합원 페스티벌</b><span>MC</span></figcaption>
+          </figure>
+          <div class="ph-tile">
+            <span class="t-no">Since 2026</span>
+            <div>
+              <b>전국 10개교 이상의<br>축제·대동제 무대</b>
+              <p>부산교육대학교 · 국립공주대학교 · 중부대학교 · 신성대학교 · 서울기독대학교 등</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="gal-block reveal">
+        <div class="gal-head">
+          <span class="gal-no">02</span>
+          <h3>방송 무대</h3>
+          <span class="gal-meta">tvN story · KBS</span>
+        </div>
+        <div class="gal-grid">
+          <figure class="ph cine" style="grid-column:span 12;aspect-ratio:21/9">
+            <img src="./assets/malja-2.jpg" alt="KBS 말자쇼 스튜디오에서 출연진과 함께한 MC J" loading="lazy" width="1200" height="675" style="object-position:50% 40%">
+            <figcaption><b>KBS 《말자쇼》 33회 출연</b><span>Broadcast · 2026</span></figcaption>
+          </figure>
+          <figure class="ph" style="grid-column:span 4;aspect-ratio:4/5">
+            <img src="./assets/ihoseon-stage.jpg" alt="tvN story 이호선 상담소 세트에서 진행 중인 MC J" loading="lazy" width="900" height="1200" style="object-position:50% 30%">
+            <figcaption><b>tvN story 《이호선 상담소》</b><span>사전 MC · 무대 진행</span></figcaption>
+          </figure>
+          <figure class="ph" style="grid-column:span 8;aspect-ratio:8/5">
+            <img src="./assets/ihoseon-group.jpg" alt="tvN story 이호선 상담소 출연진과 관객이 함께한 단체컷" loading="lazy" width="1200" height="900" style="object-position:50% 46%">
+            <figcaption><b>《이호선 상담소》 출연진 · 관객과 함께</b><span>Studio</span></figcaption>
+          </figure>
+          <figure class="ph" style="grid-column:span 8;aspect-ratio:2/1">
+            <img src="./assets/ihoseon-backstage.jpg" alt="이호선 교수님과 함께 대기실에서 찍은 투샷" loading="lazy" width="1200" height="1042" style="object-position:50% 26%">
+            <figcaption><b>이호선 교수님과 대기실에서</b><span>Backstage</span></figcaption>
+          </figure>
+          <figure class="ph" style="grid-column:span 4;aspect-ratio:1/1">
+            <img src="./assets/malja-1.jpg" alt="KBS 말자쇼 방송 화면에 출연한 MC J" loading="lazy" width="1072" height="1112">
+            <figcaption><b>KBS 《말자쇼》 방송 화면</b><span>On Air</span></figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="gal-block reveal">
+        <div class="gal-head">
+          <span class="gal-no">03</span>
+          <h3>백스테이지 · 아티스트와 함께</h3>
+          <span class="gal-meta">Festival Backstage</span>
+        </div>
+        <div class="gal-grid">
+          <figure class="ph" style="grid-column:span 3;aspect-ratio:4/5">
+            <img src="./assets/backstage-1.jpg" alt="축제 백스테이지에서 아티스트와 함께 찍은 투샷" loading="lazy" width="900" height="1200" style="object-position:50% 30%">
+            <figcaption><b>Festival Backstage</b><span>아티스트와 함께</span></figcaption>
+          </figure>
+          <figure class="ph" style="grid-column:span 3;aspect-ratio:4/5">
+            <img src="./assets/backstage-2.jpg" alt="축제 백스테이지에서 아티스트와 함께 찍은 투샷" loading="lazy" width="900" height="1200" style="object-position:50% 28%">
+            <figcaption><b>Festival Backstage</b><span>아티스트와 함께</span></figcaption>
+          </figure>
+          <figure class="ph" style="grid-column:span 3;aspect-ratio:4/5">
+            <img src="./assets/backstage-3.jpg" alt="야외 축제 현장에서 아티스트와 함께 찍은 투샷" loading="lazy" width="900" height="1200" style="object-position:50% 30%">
+            <figcaption><b>Festival Night</b><span>아티스트와 함께</span></figcaption>
+          </figure>
+          <figure class="ph" style="grid-column:span 3;aspect-ratio:4/5">
+            <img src="./assets/backstage-4.jpg" alt="행사장에서 아티스트와 함께 찍은 투샷" loading="lazy" width="900" height="1200" style="object-position:50% 26%">
+            <figcaption><b>Backstage</b><span>아티스트와 함께</span></figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -590,7 +744,7 @@ ul{margin:0;padding:0;list-style:none}
           <span class="idx">02</span>
           <div>
             <h3>대학 축제 · 대동제</h3>
-            <p>초청 공연과 게임, 경품 이벤트까지. 학생들의 반응을 읽으며 현장의 텐션을 끌어올립니다.</p>
+            <p>초청 공연과 게임, 경품 이벤트까지. 학생들의 반응을 읽으며 현장의 텐션을 끌어올립니다. 전국 10개교 이상의 대동제 무대를 진행했습니다.</p>
             <div class="tags"><span>대동제</span><span>축제</span><span>레크리에이션</span></div>
           </div>
         </article>
@@ -669,9 +823,9 @@ ul{margin:0;padding:0;list-style:none}
           <p class="profile-name">MC J<small>윤휘재 · Yoon Hui Jae</small></p>
           <p class="profile-bio">
             tvN story 《이호선 상담소》 사전 MC와 KBS 《말자쇼》 출연으로 방송 무대를 경험했습니다.
-            제3회 청룡시리즈어워즈에서는 타이거JK와 함께 축하무대에 올랐고,
-            제5회 청룡시리즈어워즈 메인 무대 크루로 참여했습니다.
-            호산대학교 축제 단독 MC와 홍대 페스티벌 메인 공연을 진행했으며,
+            제5회 청룡시리즈어워즈 메인 무대 크루로 참여했고,
+            전국 10개교 이상의 대학 축제·대동제에서 MC를 맡았습니다(부산교육대학교, 국립공주대학교, 중부대학교, 신성대학교, 서울기독대학교 등).
+            홍대 페스티벌과 당진 충남산학융합원 페스티벌의 메인 무대를 진행했으며,
             카카오프렌즈 네이버라이브 전속 쇼호스트로 라이브 커머스도 맡았습니다.
             기업 행사·방송·강연까지 누적 1,000회의 진행을 쌓아 왔습니다.
           </p>
