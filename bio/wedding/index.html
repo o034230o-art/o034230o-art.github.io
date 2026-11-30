@@ -98,7 +98,7 @@ body{
   background:linear-gradient(150deg,var(--ring),#FFFDF9 55%,var(--ring));
   box-shadow:0 16px 30px -20px rgba(60,46,34,.75);
 }
-.avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center 22%;display:block;background:#EFE7DD}
+.avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center center;display:block;background:#EFE7DD}
 
 h1{
   font-family:var(--serif);
@@ -163,7 +163,7 @@ h1 .sep{color:var(--gold);font-weight:400;margin:0 .18em}
   box-shadow:0 6px 16px -10px rgba(50,36,24,.9);
   background:#EFE7DD;
 }
-.pill .thumb img{width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block}
+.pill .thumb img{width:100%;height:100%;object-fit:cover;object-position:center center;display:block}
 .pill .label{
   display:block;text-align:center;
   font-size:14px;font-weight:500;line-height:1.45;
@@ -360,6 +360,43 @@ footer .brand{font-family:var(--display);font-size:10px;letter-spacing:.34em;tex
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
+
+/* ── reviews ── */
+.rev-list{display:flex;flex-direction:column;gap:11px;margin-top:16px}
+.rev{
+  position:relative;background:var(--paper);border-radius:20px;
+  padding:20px 20px 17px;border:1px solid rgba(255,255,255,.9);
+  box-shadow:0 14px 32px -26px rgba(60,46,34,.8);
+}
+.rev .mark{
+  font-family:var(--display);font-size:38px;line-height:.7;
+  color:var(--gold);opacity:.5;display:block;margin-bottom:4px;
+}
+.rev p{
+  font-family:var(--serif);font-size:13.5px;line-height:1.95;letter-spacing:-.005em;
+  color:var(--head);word-break:keep-all;
+}
+.rev .who{
+  display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;
+  margin-top:14px;padding-top:12px;border-top:1px solid var(--line);
+  font-size:10.5px;letter-spacing:.03em;color:var(--small);
+}
+.rev .who b{font-family:var(--sans);font-weight:600;font-size:11px;letter-spacing:.01em;color:var(--accent)}
+.rev .who .tag{
+  padding:3px 9px;border-radius:999px;background:rgba(120,100,80,.08);
+  color:var(--accent);font-size:10px;letter-spacing:.02em;
+}
+.rev-src{margin-top:13px;text-align:center;font-size:10.5px;line-height:1.7;letter-spacing:.03em;color:var(--small)}
+.rev-cta{
+  margin-top:15px;display:flex;align-items:center;justify-content:center;
+  min-height:54px;padding:12px 34px;border-radius:999px;
+  background:var(--paper);border:1px solid var(--line);text-decoration:none;
+  font-size:13px;font-weight:500;color:var(--label);letter-spacing:-.005em;
+  box-shadow:0 10px 26px -24px rgba(60,46,34,.75);
+  transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease;
+}
+.rev-cta:hover,.rev-cta:focus-visible{transform:translateY(-2px);border-color:var(--accent);outline:none}
+
 @media (min-width:520px){
   .pill{min-height:70px}
   .pill .thumb{width:60px;height:60px}
@@ -380,7 +417,7 @@ footer .brand{font-family:var(--display);font-size:10px;letter-spacing:.34em;tex
     </button>
 
     <div class="avatar">
-      <img src="../../wedding/assets/portrait.jpg" alt="전문 결혼식 사회자 윤휘재 프로필 사진" width="108" height="108" fetchpriority="high">
+      <img src="../../wedding/assets/thumb-avatar.jpg" alt="전문 결혼식 사회자 윤휘재 프로필 사진" width="108" height="108" fetchpriority="high">
     </div>
 
     <h1>전문 결혼식 사회자 윤휘재</h1>
@@ -415,36 +452,43 @@ footer .brand{font-family:var(--display);font-size:10px;letter-spacing:.34em;tex
   <ul class="links">
     <li>
       <a class="pill" href="../../wedding/">
-        <span class="thumb"><img src="../../wedding/assets/ceremony-hall.jpg" alt="" loading="lazy" width="58" height="58"></span>
+        <span class="thumb"><img src="../../wedding/assets/thumb-portfolio.jpg" alt="" loading="lazy" width="58" height="58"></span>
         <span class="label">결혼식 사회자 포트폴리오<small>13단계 식순 · 1:1 케어</small></span>
         <span class="chev" aria-hidden="true">›</span>
       </a>
     </li>
     <li>
       <a class="pill" href="#film">
-        <span class="thumb"><img src="../../wedding/assets/wedding-highlight-poster.jpg" alt="" loading="lazy" width="58" height="58"></span>
+        <span class="thumb"><img src="../../wedding/assets/thumb-film.jpg" alt="" loading="lazy" width="58" height="58"></span>
         <span class="label">예식 진행 영상<small>현장 하이라이트 43초</small></span>
         <span class="chev" aria-hidden="true">›</span>
       </a>
     </li>
     <li>
       <a class="pill" href="../../wedding/#order">
-        <span class="thumb"><img src="../../wedding/assets/wedding-stage-screen.jpg" alt="" loading="lazy" width="58" height="58"></span>
+        <span class="thumb"><img src="../../wedding/assets/thumb-order.jpg" alt="" loading="lazy" width="58" height="58"></span>
         <span class="label">주례 없는 예식 13단계 식순<small>개식 선언부터 폐식까지</small></span>
         <span class="chev" aria-hidden="true">›</span>
       </a>
     </li>
     <li>
       <a class="pill" href="../../wedding/#care">
-        <span class="thumb"><img src="../../wedding/assets/wedding-garden-couple.jpg" alt="" loading="lazy" width="58" height="58"></span>
+        <span class="thumb"><img src="../../wedding/assets/thumb-care.jpg" alt="" loading="lazy" width="58" height="58"></span>
         <span class="label">1:1 사전 미팅 · BGM 케어<small>식순 큐시트 · 예식 전 준비</small></span>
         <span class="chev" aria-hidden="true">›</span>
       </a>
     </li>
     <li>
       <a class="pill" href="https://blog.naver.com/o024230o" target="_blank" rel="noopener">
-        <span class="thumb"><img src="../../wedding/assets/seminar.jpg" alt="" loading="lazy" width="58" height="58"></span>
-        <span class="label">예식 현장 후기 블로그<small>네이버 블로그</small></span>
+        <span class="thumb"><img src="../../wedding/assets/thumb-blog.jpg" alt="" loading="lazy" width="58" height="58"></span>
+        <span class="label">네이버 블로그<small>예식 기록 · 현장 노트</small></span>
+        <span class="chev" aria-hidden="true">›</span>
+      </a>
+    </li>
+    <li>
+      <a class="pill" href="#reviews">
+        <span class="thumb"><img src="../../wedding/assets/thumb-reviews.jpg" alt="" loading="lazy" width="58" height="58"></span>
+        <span class="label">예식 후기<small>신랑 · 신부 · 하객 반응</small></span>
         <span class="chev" aria-hidden="true">›</span>
       </a>
     </li>
@@ -498,6 +542,24 @@ footer .brand{font-family:var(--display);font-size:10px;letter-spacing:.34em;tex
     </div>
   </section>
 
+
+  <section id="reviews" aria-label="예식 후기">
+    <div class="sec-h">
+      <span class="k">Reviews</span>
+      <h2>예식 후기</h2>
+      <p>신랑 · 신부님과 하객분들이 남겨주신 이야기</p>
+    </div>
+
+    <div class="rev-list">
+      <article class="rev">
+        <p>예식 현장 사진과 신랑·신부님, 하객분들의 후기는 인스타그램 @ocean_nxx의 ‘결혼식 사회’와 ‘후기’ 하이라이트에 모아두고 있습니다. 아래 버튼에서 바로 확인하실 수 있습니다.</p>
+        <div class="who"><b>전문 결혼식 사회자 윤휘재</b><span class="tag">예식 후기 안내</span></div>
+      </article>
+    </div>
+
+    <a class="rev-cta" href="https://www.instagram.com/stories/highlights/18154441309516838/" target="_blank" rel="noopener">인스타그램 예식 현장 보기</a>
+    <p class="rev-src">신랑·신부님, 하객분들의 실제 후기는 인스타그램 @ocean_nxx ‘후기’ 하이라이트에 모아두었습니다.</p>
+  </section>
   <div class="divider" aria-hidden="true"><span></span><i></i><span></span></div>
 
   <a class="cta" href="https://pf.kakao.com/_xdxadeX" target="_blank" rel="noopener">
