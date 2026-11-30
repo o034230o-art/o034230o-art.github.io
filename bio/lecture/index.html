@@ -196,6 +196,8 @@ h1 .sep{color:var(--gold);font-weight:400;margin:0 .18em}
 }
 .shot img{width:100%;height:100%;object-fit:cover;object-position:center 18%;display:block;transition:transform .5s ease}
 .shot:hover img{transform:scale(1.03)}
+.shot.wide{grid-column:1/-1;aspect-ratio:16/10}
+.shot.wide img{object-position:center 42%}
 .shot::after{
   content:"";position:absolute;inset:0;
   background:linear-gradient(180deg,rgba(36,29,23,0) 70%,rgba(36,29,23,.16));
@@ -467,12 +469,15 @@ footer .brand{font-family:var(--display);font-size:10px;letter-spacing:.34em;tex
     </li>
   </ul>
 
-  <section class="gallery" aria-label="프로필 사진">
-    <button class="shot" type="button" data-full="../../lecture/assets/portrait.jpg" aria-label="윤휘재 강사 프로필 사진 크게 보기">
-      <img src="../../lecture/assets/portrait.jpg" alt="윤휘재 강사 프로필 사진" loading="lazy" width="800" height="1000">
+  <section class="gallery" aria-label="강의 현장 사진">
+    <button class="shot" type="button" data-full="../../lecture/assets/lecture-portrait-2.jpg" aria-label="윤휘재 강사 프로필 사진 크게 보기">
+      <img src="../../lecture/assets/lecture-portrait-2.jpg" alt="흰 셔츠 차림으로 촬영한 윤휘재 강사 프로필 사진" loading="lazy" width="640" height="800" style="object-position:center 22%">
     </button>
-    <button class="shot" type="button" data-full="../../lecture/assets/lecture-stage.jpg" aria-label="윤휘재 강사 특강 현장 크게 보기">
-      <img src="../../lecture/assets/lecture-stage.jpg" alt="윤휘재 강사 특강 현장" loading="lazy" width="800" height="1000">
+    <button class="shot" type="button" data-full="../../lecture/assets/lecture-stage.jpg" aria-label="교직원 리더십 연수 강의 현장 크게 보기">
+      <img src="../../lecture/assets/lecture-stage.jpg" alt="교직원 리더십 연수에서 강의 중인 윤휘재 강사" loading="lazy" width="664" height="443">
+    </button>
+    <button class="shot wide" type="button" data-full="../../lecture/assets/youth.jpg" aria-label="청소년 진로 강연 현장 크게 보기">
+      <img src="../../lecture/assets/youth.jpg" alt="청소년 진로 강연에서 학생들 앞에서 강의 중인 윤휘재 강사" loading="lazy" width="657" height="493">
     </button>
   </section>
 
