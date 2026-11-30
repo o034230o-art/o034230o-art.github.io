@@ -239,8 +239,7 @@ ul{margin:0;padding:0;list-style:none}
 .care-note{margin-top:22px;font-size:11.5px;color:var(--muted-2);letter-spacing:.02em;text-align:center}
 
 /* ceremony photos */
-.ceremony{margin-top:clamp(38px,4.6vw,60px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.6vw,18px)}
-.ceremony figure{margin:0;position:relative;overflow:hidden;background:#EBE3D5}
+.ceremony{margin-top:clamp(38px,4.6vw,60px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.6vw,18px)}.ceremony figure{margin:0;position:relative;overflow:hidden;background:#EBE3D5}
 .ceremony img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
 .ceremony figure:hover img{transform:scale(1.03)}
 .ceremony .c1,.ceremony .c2{aspect-ratio:4/5}
@@ -252,6 +251,37 @@ ul{margin:0;padding:0;list-style:none}
 }
 .ceremony figcaption b{font-family:var(--serif);font-weight:400;font-size:13px;color:#FBF6EC;letter-spacing:.01em}
 .ceremony figcaption span{font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(251,246,236,.72)}
+
+/* site gallery */
+.gal{margin-top:clamp(30px,4vw,50px);display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.4vw,14px)}
+.gal figure{margin:0;position:relative;overflow:hidden;background:#EBE3D5;aspect-ratio:4/5}
+.gal figure.wide{grid-column:1/-1;aspect-ratio:16/8.6}
+.gal img{width:100%;height:100%;object-fit:cover;object-position:50% 38%;transition:transform 1s var(--ease)}
+.gal figure:hover img{transform:scale(1.04)}
+.gal figcaption{
+  position:absolute;inset:auto 0 0 0;padding:24px 14px 12px;
+  background:linear-gradient(to top,rgba(28,26,24,.7),rgba(28,26,24,.12) 60%,transparent);
+  font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(251,246,236,.78);
+}
+.film-card{
+  margin-top:clamp(22px,3vw,34px);border-radius:2px;overflow:hidden;
+  background:#161412;box-shadow:0 30px 60px -46px rgba(28,26,24,.9);
+}
+.film-card video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#161412}
+.film-cap{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:16px 20px;background:#1E1B18;color:#F3ECDF;
+}
+.film-cap b{font-family:var(--serif);font-weight:400;font-size:13.5px;letter-spacing:.01em;white-space:nowrap}
+@media (max-width:520px){
+  .film-cap{flex-direction:column;align-items:flex-start;gap:6px;padding:14px 16px}
+  .film-cap b{font-size:12.5px}
+}
+.film-cap span{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:rgba(243,236,223,.55)}
+@media (max-width:760px){
+  .gal{grid-template-columns:repeat(2,1fr)}
+  .gal figure.wide{aspect-ratio:16/10}
+}
 
 /* profile figure */
 .profile-figure{margin:26px 0 0;max-width:290px}
@@ -382,6 +412,7 @@ ul{margin:0;padding:0;list-style:none}
       <span>Wedding Host</span>
     </a>
     <div class="h-right">
+      <a href="#gallery">현장 갤러리</a>
       <a href="#order">예식 안내</a>
       <a class="h-tel" href="tel:01077891657">010-7789-1657</a>
     </div>
@@ -395,6 +426,7 @@ ul{margin:0;padding:0;list-style:none}
   <a href="#style">진행 스타일</a>
   <a href="#care">1:1 케어</a>
   <a href="#order">예식 안내 · 식순</a>
+  <a href="#gallery">현장 갤러리 · 영상</a>
   <a href="#faq">자주 묻는 질문</a>
   <a href="#contact">예식 문의 · 010-7789-1657</a>
 </div>
@@ -581,6 +613,53 @@ ul{margin:0;padding:0;list-style:none}
     </div>
   </section>
 
+  <!-- GALLERY -->
+  <section class="section" id="gallery">
+    <div class="wrap">
+      <div class="sec-label reveal"><span>05</span></div>
+      <h2 class="sec-title reveal">가든에서 예식장까지,<br><em>실제 진행 현장</em>.</h2>
+      <p class="sec-intro reveal">가든 예식, 예식장 단상, 식물원 웨딩홀에서의 실제 진행 장면입니다. 촬영 동의를 받지 못한 신랑·신부·하객의 얼굴은 모두 모자이크 처리했습니다.</p>
+      <div class="gal reveal">
+        <figure>
+          <img src="./assets/wedding-garden-stage-close.jpg" alt="야외 가든 예식에서 마이크를 들고 사회하는 결혼식 사회자 윤휘재" loading="lazy" width="1200" height="1600">
+          <figcaption>Garden · Live</figcaption>
+        </figure>
+        <figure>
+          <img src="./assets/wedding-stage-screen.jpg" alt="예식장 단상에서 사회를 보는 윤휘재와 뒤편 스크린" loading="lazy" width="1200" height="1600">
+          <figcaption>Ceremony Hall</figcaption>
+        </figure>
+        <figure>
+          <img src="./assets/wedding-botanical-stage.jpg" alt="식물원 웨딩홀 단상에서 진행하는 결혼식 사회자 윤휘재" loading="lazy" width="1200" height="1600">
+          <figcaption>Botanical Hall</figcaption>
+        </figure>
+        <figure>
+          <img src="./assets/wedding-riverview-stage.jpg" alt="리버뷰가 보이는 야외 단상에서 사회하는 윤휘재" loading="lazy" width="1200" height="1600">
+          <figcaption>Riverview</figcaption>
+        </figure>
+        <figure>
+          <img src="./assets/wedding-garden-stage-wide.jpg" alt="야외 가든 예식 단상에서 진행하는 모습" loading="lazy" width="1200" height="1600">
+          <figcaption>Garden Stage</figcaption>
+        </figure>
+        <figure>
+          <img src="./assets/wedding-stage-selfie.jpg" alt="예식장 단상에서 진행을 준비하는 윤휘재" loading="lazy" width="1200" height="1600">
+          <figcaption>Standby</figcaption>
+        </figure>
+        <figure class="wide">
+          <img src="./assets/wedding-couple-selfie-01.jpg" alt="예식 후 신랑·신부와 함께 찍은 기념 사진" loading="lazy" width="1200" height="900">
+          <figcaption>After the Ceremony · 2026</figcaption>
+        </figure>
+      </div>
+
+      <div class="film-card reveal">
+        <video controls playsinline preload="none" poster="./assets/wedding-highlight-poster.jpg">
+          <source src="./assets/wedding-highlight.mp4" type="video/mp4">
+          예식 진행 영상을 재생할 수 없습니다.
+        </video>
+        <div class="film-cap"><b>예식 진행 하이라이트 · 43초</b><span>Garden Ceremony · Botanical Hall</span></div>
+      </div>
+    </div>
+  </section>
+
   <!-- QUOTE -->
   <section class="quote">
     <div class="wrap reveal">
@@ -592,7 +671,7 @@ ul{margin:0;padding:0;list-style:none}
   <!-- PROFILE -->
   <section class="section" id="profile">
     <div class="wrap">
-      <div class="sec-label reveal"><span>05</span></div>
+      <div class="sec-label reveal"><span>06</span></div>
       <h2 class="sec-title reveal">방송에서 다듬어진 진행,<br>예식에서의 <em>섬세함</em>.</h2>
       <div class="profile">
         <div class="reveal">
@@ -620,7 +699,7 @@ ul{margin:0;padding:0;list-style:none}
   <!-- FAQ -->
   <section class="section tinted" id="faq">
     <div class="wrap">
-      <div class="sec-label reveal"><span>06</span></div>
+      <div class="sec-label reveal"><span>07</span></div>
       <h2 class="sec-title reveal">자주 묻는 질문</h2>
       <div class="faq reveal">
         <details>

@@ -194,11 +194,40 @@ h1 .sep{color:var(--gold);font-weight:400;margin:0 .18em}
 }
 .shot img{width:100%;height:100%;object-fit:cover;object-position:center 18%;display:block;transition:transform .5s ease}
 .shot:hover img{transform:scale(1.03)}
+.shot.wide{grid-column:1 / -1;aspect-ratio:16/10}
+.shot.wide img{object-position:center 42%}
 .shot::after{
   content:"";position:absolute;inset:0;
   background:linear-gradient(180deg,rgba(36,29,23,0) 70%,rgba(36,29,23,.16));
   pointer-events:none;
 }
+
+/* ── section head ── */
+.sec-h{margin:34px 0 0;text-align:center}
+.sec-h .k{
+  font-family:var(--display);font-size:10.5px;letter-spacing:.34em;
+  text-transform:uppercase;color:var(--gold);display:block;margin-bottom:5px;
+}
+.sec-h h2{
+  font-family:var(--serif);font-weight:400;font-size:16.5px;letter-spacing:.01em;
+  color:var(--head);line-height:1.5;
+}
+.sec-h p{margin-top:6px;font-size:12px;color:var(--muted);letter-spacing:.01em}
+
+/* ── highlight film ── */
+.film{
+  margin:26px 0 0;border-radius:20px;overflow:hidden;position:relative;
+  background:#120f0d;
+  box-shadow:0 18px 40px -30px rgba(50,36,24,.95),0 1px 0 rgba(255,255,255,.6);
+}
+.film video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#120f0d}
+.film .cap{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px 16px 13px;background:var(--paper);
+  border-top:1px solid var(--line);
+}
+.film .cap b{font-size:12.5px;font-weight:500;color:var(--label);letter-spacing:-.005em}
+.film .cap span{font-size:10.5px;letter-spacing:.1em;color:var(--small);text-transform:uppercase}
 
 /* ── divider ── */
 .divider{display:flex;align-items:center;gap:12px;margin:34px 0}
@@ -387,47 +416,86 @@ footer .brand{font-family:var(--display);font-size:10px;letter-spacing:.34em;tex
     <li>
       <a class="pill" href="../../wedding/">
         <span class="thumb"><img src="../../wedding/assets/ceremony-hall.jpg" alt="" loading="lazy" width="58" height="58"></span>
-        <span class="label">결혼식 사회자 공식 사이트<small>13단계 식순 · 1:1 케어</small></span>
+        <span class="label">결혼식 사회자 포트폴리오<small>13단계 식순 · 1:1 케어</small></span>
         <span class="chev" aria-hidden="true">›</span>
       </a>
     </li>
     <li>
-      <a class="pill" href="https://youtu.be/YOx9rx9y-wc" target="_blank" rel="noopener">
-        <span class="thumb"><img src="../../wedding/assets/hosting-garden.jpg" alt="" loading="lazy" width="58" height="58"></span>
-        <span class="label">결혼식 진행 영상 보기<small>유튜브 하이라이트</small></span>
+      <a class="pill" href="#film">
+        <span class="thumb"><img src="../../wedding/assets/wedding-highlight-poster.jpg" alt="" loading="lazy" width="58" height="58"></span>
+        <span class="label">예식 진행 영상<small>현장 하이라이트 43초</small></span>
+        <span class="chev" aria-hidden="true">›</span>
+      </a>
+    </li>
+    <li>
+      <a class="pill" href="../../wedding/#order">
+        <span class="thumb"><img src="../../wedding/assets/wedding-stage-screen.jpg" alt="" loading="lazy" width="58" height="58"></span>
+        <span class="label">주례 없는 예식 13단계 식순<small>개식 선언부터 폐식까지</small></span>
         <span class="chev" aria-hidden="true">›</span>
       </a>
     </li>
     <li>
       <a class="pill" href="../../wedding/#care">
-        <span class="thumb"><img src="../../wedding/assets/ceremony-couple.jpg" alt="" loading="lazy" width="58" height="58"></span>
-        <span class="label">주례 없는 예식 · 1:1 맞춤 케어<small>사전 미팅 · BGM 타이밍</small></span>
+        <span class="thumb"><img src="../../wedding/assets/wedding-garden-couple.jpg" alt="" loading="lazy" width="58" height="58"></span>
+        <span class="label">1:1 사전 미팅 · BGM 케어<small>식순 큐시트 · 예식 전 준비</small></span>
         <span class="chev" aria-hidden="true">›</span>
       </a>
     </li>
     <li>
       <a class="pill" href="https://blog.naver.com/o024230o" target="_blank" rel="noopener">
         <span class="thumb"><img src="../../wedding/assets/seminar.jpg" alt="" loading="lazy" width="58" height="58"></span>
-        <span class="label">네이버 블로그 · 예식 진행 후기<small>실제 웨딩 현장</small></span>
-        <span class="chev" aria-hidden="true">›</span>
-      </a>
-    </li>
-    <li>
-      <a class="pill" href="https://www.youtube.com/@mcjwedding" target="_blank" rel="noopener">
-        <span class="thumb"><img src="../../wedding/assets/portrait.jpg" alt="" loading="lazy" width="58" height="58"></span>
-        <span class="label">유튜브 · 결혼식 사회자 채널<small>@mcjwedding</small></span>
+        <span class="label">예식 현장 후기 블로그<small>네이버 블로그</small></span>
         <span class="chev" aria-hidden="true">›</span>
       </a>
     </li>
   </ul>
 
-  <section class="gallery" aria-label="프로필 사진">
-    <button class="shot" type="button" data-full="../../wedding/assets/portrait.jpg" aria-label="전문 결혼식 사회자 윤휘재 프로필 사진 크게 보기">
-      <img src="../../wedding/assets/portrait.jpg" alt="전문 결혼식 사회자 윤휘재 프로필 사진" loading="lazy" width="800" height="1000">
+  <div class="sec-h">
+    <span class="k">On Site</span>
+    <h2>예식 현장 갤러리</h2>
+    <p>가든 · 예식장 · 식물원, 실제 진행 현장의 순간들</p>
+  </div>
+
+  <section class="gallery" aria-label="예식 현장 갤러리">
+    <button class="shot" type="button" data-full="../../wedding/assets/wedding-stage-selfie.jpg" aria-label="예식장 단상에서 대기하며 찍은 현장 사진 크게 보기">
+      <img src="../../wedding/assets/wedding-stage-selfie.jpg" alt="예식장 단상에서 진행을 준비하는 결혼식 사회자 윤휘재" loading="lazy" width="1200" height="1600">
     </button>
-    <button class="shot" type="button" data-full="../../wedding/assets/ceremony-hall.jpg" aria-label="결혼식 예식장 진행 현장 크게 보기">
-      <img src="../../wedding/assets/ceremony-hall.jpg" alt="결혼식 예식장 진행 현장" loading="lazy" width="800" height="1000">
+    <button class="shot" type="button" data-full="../../wedding/assets/wedding-garden-stage-close.jpg" aria-label="야외 가든 예식 진행 클로즈업 사진 크게 보기">
+      <img src="../../wedding/assets/wedding-garden-stage-close.jpg" alt="야외 가든 예식에서 마이크를 들고 사회하는 결혼식 사회자 윤휘재" loading="lazy" width="1200" height="1600">
     </button>
+    <button class="shot" type="button" data-full="../../wedding/assets/wedding-stage-screen.jpg" aria-label="단상 진행과 스크린이 함께 보이는 현장 사진 크게 보기">
+      <img src="../../wedding/assets/wedding-stage-screen.jpg" alt="예식장 단상에서 사회를 보는 윤휘재와 뒤편 스크린" loading="lazy" width="1200" height="1600">
+    </button>
+    <button class="shot" type="button" data-full="../../wedding/assets/wedding-garden-portrait.jpg" aria-label="야외 정원에서 찍은 현장 사진 크게 보기">
+      <img src="../../wedding/assets/wedding-garden-portrait.jpg" alt="야외 정원 예식장에서 찍은 결혼식 사회자 윤휘재" loading="lazy" width="1200" height="1600">
+    </button>
+    <button class="shot" type="button" data-full="../../wedding/assets/wedding-botanical-stage.jpg" aria-label="식물원 웨딩홀 단상 사진 크게 보기">
+      <img src="../../wedding/assets/wedding-botanical-stage.jpg" alt="식물원 웨딩홀 단상에서 진행하는 결혼식 사회자 윤휘재" loading="lazy" width="1200" height="1600">
+    </button>
+    <button class="shot" type="button" data-full="../../wedding/assets/wedding-riverview-stage.jpg" aria-label="리버뷰 야외 단상 사진 크게 보기">
+      <img src="../../wedding/assets/wedding-riverview-stage.jpg" alt="리버뷰가 보이는 야외 단상에서 사회하는 윤휘재" loading="lazy" width="1200" height="1600">
+    </button>
+    <button class="shot" type="button" data-full="../../wedding/assets/wedding-garden-stage-wide.jpg" aria-label="야외 가든 예식 단상 풀샷 크게 보기">
+      <img src="../../wedding/assets/wedding-garden-stage-wide.jpg" alt="야외 가든 예식 단상에서 진행하는 모습을 담은 풀샷" loading="lazy" width="1200" height="1600">
+    </button>
+    <button class="shot wide" type="button" data-full="../../wedding/assets/wedding-couple-selfie-01.jpg" aria-label="예식 후 신랑·신부와 함께 찍은 사진 크게 보기">
+      <img src="../../wedding/assets/wedding-couple-selfie-01.jpg" alt="예식 후 신랑·신부와 함께 찍은 기념 사진" loading="lazy" width="1200" height="900">
+    </button>
+  </section>
+
+  <section id="film" aria-label="예식 진행 영상">
+    <div class="sec-h">
+      <span class="k">Film</span>
+      <h2>예식 진행 영상</h2>
+      <p>가든 예식과 식물원 웨딩홀 현장을 담은 43초 하이라이트</p>
+    </div>
+    <div class="film">
+      <video controls playsinline preload="none" poster="../../wedding/assets/wedding-highlight-poster.jpg">
+        <source src="../../wedding/assets/wedding-highlight.mp4" type="video/mp4">
+        예식 진행 영상을 재생할 수 없습니다.
+      </video>
+      <div class="cap"><b>Wedding Highlight · 2026</b><span>00:43</span></div>
+    </div>
   </section>
 
   <div class="divider" aria-hidden="true"><span></span><i></i><span></span></div>
@@ -436,7 +504,7 @@ footer .brand{font-family:var(--display);font-size:10px;letter-spacing:.34em;tex
     <span class="kakao" aria-hidden="true">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.2c-5.03 0-9.1 3.2-9.1 7.15 0 2.53 1.66 4.75 4.16 6.03-.18.63-.66 2.3-.75 2.66-.12.47.17.46.36.33.15-.1 2.36-1.6 3.32-2.25.64.09 1.3.14 2 .14 5.03 0 9.1-3.2 9.1-7.15S17.03 3.2 12 3.2z"/></svg>
     </span>
-    <span class="label">결혼식 사회 섭외문의</span>
+    <span class="label">예식 섭외 문의</span>
   </a>
 
   <article class="card" aria-label="디지털 명함">
