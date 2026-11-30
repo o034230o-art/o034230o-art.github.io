@@ -139,7 +139,7 @@ h1 .sep{color:var(--gold);font-weight:400;margin:0 .18em}
   position:relative;
   display:flex;align-items:center;justify-content:center;
   min-height:66px;
-  padding:13px 42px 13px 34px;
+  padding:13px 42px;
   background:var(--paper);
   border:1px solid rgba(255,255,255,.9);
   border-radius:999px;
@@ -206,7 +206,7 @@ h1 .sep{color:var(--gold);font-weight:400;margin:0 .18em}
 /* ── kakao cta ── */
 .cta{
   position:relative;display:flex;align-items:center;justify-content:center;
-  min-height:66px;padding:13px 34px 13px 66px;
+  min-height:66px;padding:13px 58px;
   background:var(--paper);border:1px solid rgba(255,255,255,.9);
   border-radius:999px;text-decoration:none;color:inherit;
   box-shadow:0 10px 26px -22px rgba(74,54,35,.75);
@@ -278,9 +278,10 @@ h1 .sep{color:var(--gold);font-weight:400;margin:0 .18em}
   border-top:1px solid var(--line);
   display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
 }
-.company{font-size:11.5px;color:#6F6253;letter-spacing:.01em}
+.company{font-size:11.5px;color:#6F6253;letter-spacing:.01em;flex:1 1 auto;min-width:172px}
 .company span{display:block;font-size:10.5px;color:#A0917F;letter-spacing:.02em;margin-top:2px}
 .copy{
+  flex:0 0 auto;margin-left:auto;
   display:inline-flex;align-items:center;gap:6px;
   padding:8px 13px;border-radius:999px;
   border:1px solid rgba(140,107,72,.3);background:rgba(248,242,236,.6);
